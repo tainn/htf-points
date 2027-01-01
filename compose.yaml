@@ -1,0 +1,16 @@
+name: "htf-points"
+
+services:
+  toolchain:
+    build:
+      context: "."
+      dockerfile: "Containerfile"
+      args:
+        - "HOST_UID"
+      labels:
+        - "project=htf-points"
+    image: "htf-points-toolchain:dev"
+    init: true
+    network_mode: "none"
+    volumes:
+      - ".:/work"

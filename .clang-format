@@ -1,0 +1,15 @@
+BasedOnStyle: "LLVM"
+AllowShortFunctionsOnASingleLine: "None"
+AllowShortLambdasOnASingleLine: "Inline"
+BreakTemplateDeclarations: "Yes"
+ColumnLimit: 120
+FixNamespaceComments: false
+IncludeBlocks: "Regroup"
+InsertBraces: true
+InsertNewlineAtEOF: true
+NamespaceIndentation: "All"
+QualifierAlignment: "Left"
+RemoveParentheses: "ReturnStatement"
+RemoveSemicolon: true
+SeparateDefinitionBlocks: "Always"
+Standard: "Latest"

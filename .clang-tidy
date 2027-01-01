@@ -1,0 +1,17 @@
+Checks:
+  - "*"
+  - "-abseil-*"
+  - "-altera-*"
+  - "-android-*"
+  - "-fuchsia-*"
+  - "-google-readability-namespace-comments"
+  - "-llvm-header-guard"
+  - "-llvm-namespace-comment"
+  - "-llvm-prefer-static-over-anonymous-namespace"
+  - "-llvmlibc-*"
+  - "-modernize-use-trailing-return-type"
+  - "-zircon-*"
+WarningsAsErrors: "*"
+HeaderFilterRegex: ".*"
+CheckOptions:
+  misc-non-private-member-variables-in-classes.IgnoreClassesWithAllMemberVariablesBeingPublic: true

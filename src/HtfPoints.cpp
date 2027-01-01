@@ -1,7 +1,7 @@
-#include "bzfsAPI.h"
+#include <bzfsAPI.h>
 
 namespace {
-  class HtfPoints : public bz_Plugin {
+  class HtfPoints final : public bz_Plugin {
   public:
     const char *Name() override;
 
@@ -16,10 +16,10 @@ namespace {
 BZ_PLUGIN(HtfPoints)
 
 const char *HtfPoints::Name() {
-  return "HtfPoints 0.1.4";
+  return PLUGIN_NAME;
 }
 
-void HtfPoints::Init(const char *config) {
+void HtfPoints::Init(const char * /*config*/) {
   Register(bz_eCaptureEvent);
 }
 
@@ -28,20 +28,22 @@ void HtfPoints::Cleanup() {
 }
 
 void HtfPoints::Event(bz_EventData *eventData) {
-  if (eventData->eventType != bz_eCaptureEvent) {
+  const auto *capture = dynamic_cast<const bz_CTFCaptureEventData_V1 *>(eventData);
+
+  if (capture == nullptr) {
     return;
   }
 
-  const auto *data = dynamic_cast<bz_CTFCaptureEventData_V1 *>(eventData);
-  const bz_eTeamType playerTeam = bz_getPlayerTeam(data->playerCapping);
+  const int player = capture->playerCapping;
+  const bz_eTeamType team = bz_getPlayerTeam(player);
 
-  if (playerTeam != data->teamCapped) {
+  if (team != capture->teamCapped) {
     return;
   }
 
-  bz_incrementPlayerWins(data->playerCapping, 1);
-  bz_incrementTeamWins(playerTeam, 1);
-  bz_incrementTeamLosses(playerTeam, -1);
+  bz_incrementPlayerWins(player, 1);
+  bz_incrementTeamWins(team, 1);
+  bz_incrementTeamLosses(team, -1);
 
-  bz_sendTextMessagef(BZ_SERVER, data->playerCapping, "You gain a point for capturing your own flag!");
+  bz_sendTextMessage(BZ_SERVER, player, "You gain a point for capturing your own flag!");
 }
