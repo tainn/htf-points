@@ -41,7 +41,8 @@
         "CMAKE_BUILD_TYPE": "Release",
         "CMAKE_CXX_FLAGS_RELEASE": "-O2 -D_FORTIFY_SOURCE=3 -D_GLIBCXX_ASSERTIONS -fstack-clash-protection -fstack-protector-strong",
         "CMAKE_INTERPROCEDURAL_OPTIMIZATION": true,
-        "CMAKE_MODULE_LINKER_FLAGS": "-Wl,-z,relro,-z,now"
+        "CMAKE_MODULE_LINKER_FLAGS": "-Wl,-z,relro,-z,now",
+        "FIRST_PORT": "5100"
       }
     },
     {
@@ -49,6 +50,7 @@
       "inherits": "clang",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
+        "FIRST_PORT": "5200",
         "SANITIZE": true
       }
     },
@@ -57,7 +59,8 @@
       "inherits": "base",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release",
-        "CMAKE_CXX_COMPILER": "g++"
+        "CMAKE_CXX_COMPILER": "g++",
+        "FIRST_PORT": "5300"
       },
       "environment": {
         "CXXFLAGS": "-Wall -Wextra -Wpedantic -Wcast-align=strict -Wcast-qual -Wconversion -Wduplicated-branches -Wduplicated-cond -Wextra-semi -Wformat=2 -Wlogical-op -Wnon-virtual-dtor -Wnull-dereference -Wold-style-cast -Woverloaded-virtual=2 -Wredundant-decls -Wshadow -Wsign-conversion -Wsuggest-override -Wswitch-default -Wswitch-enum -Wundef -Wuseless-cast -fanalyzer"
